@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.0
+
+- `secrets-service` 1.0.0 (`secrets/v1`, `ghcr.io/keystone-codes/keystone-secrets:0.3.0`).
+- `atlassian`, `notion`, `tavily`, `yandex-tracker`, and `yandex-wiki` `2.0.0` on `stdio-box` 0.4.0: ES256 identity (requires `KEYSTONE_MCP_IDENTITY_SIGNING_KEY` and gateway service name in `KEYSTONE_MCP_ALLOWED_HOSTS`); optional shared secrets store.
+- Credential store: accounts kept by 1.1.x are not moved; enter them again after the upgrade.
+- Requires `keystonectl` 0.3.0.
+- Catalog tag `v1.5.0`.
+
 ## 1.4.3
 
 - `file-mcp` 1.0.4: `apt` 2.6.2 in the image (CVE-2026-109518).
