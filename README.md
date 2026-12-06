@@ -2,7 +2,7 @@
 
 Default **Keystone services catalog** for the `keystone-codes` publisher. `keystonectl` uses this repository out of the box; operators can add partner catalogs with `keystonectl catalog add`.
 
-Install the installer: `uv tool install keystonectl` (PyPI, 0.1.0 and later).
+Install the installer: `uv tool install keystonectl` (PyPI; catalog 1.5.0 needs `keystonectl` 0.3.0 or later).
 
 ## What this is
 
@@ -18,15 +18,16 @@ Trust model: HTTPS git URLs, immutable package tags, and container images pinned
 | `hello-upstream` | service | Minimal demo MCP service for package authors; no storage or resources. |
 | `minio` | resource | Provides `s3/v1` when no external S3 is configured. |
 | `postgres` | resource | Provides `postgres/v1` when no external database is configured. |
+| `secrets-service` | resource | Provides `secrets/v1`: a shared keystone-secrets service for credential boxes when the contour has no Keystone platform. |
 | `atlassian` | service | Jira and Confluence tools behind Keystone. One stdio server per credential profile; an administrator adds profiles after install (creds_* tools). |
 | `notion` | service | Notion tools behind Keystone. One stdio server per credential profile; an administrator adds profiles after install (creds_* tools). |
 | `tavily` | service | Tavily search tools behind Keystone. One stdio server per credential profile; an administrator adds profiles after install (creds_* tools). |
 | `yandex-tracker` | service | Yandex Tracker tools behind Keystone. One stdio server per credential profile; an administrator adds profiles after install (creds_* tools). |
 | `yandex-wiki` | service | Yandex Wiki tools behind Keystone. One stdio server per credential profile; an administrator adds profiles after install (creds_* tools). |
 
-Credential boxes (`atlassian`, `notion`, `tavily`, `yandex-tracker`, `yandex-wiki`) live in one repository, `stdio-box`, each under its own `path`. They are not part of a bundle: they need a credential profile before the first call.
+Credential boxes (`atlassian`, `notion`, `tavily`, `yandex-tracker`, `yandex-wiki`) live in one repository, `stdio-box`, each under its own `path`. Version `2.0.0` uses ES256 gateway identity and can keep accounts locally or in a shared secrets service (`needs: secrets`, `optional: true`); they need `KEYSTONE_MCP_IDENTITY_SIGNING_KEY` on `keystone-mcp`. They are not part of a bundle: they need a credential profile before the first call.
 
-**Resource providers** (`minio`, `postgres`) are not part of bundles. When a service declares `needs` and the operator has not connected an external resource, `keystonectl` offers a matching provider from the catalog (one provider per resource kind).
+**Resource providers** (`minio`, `postgres`, `secrets-service`) are not part of bundles. When a service declares `needs` and the operator has not connected an external resource, `keystonectl` offers a matching provider from the catalog (one provider per resource kind).
 
 **Bundle `minimal`** currently contains only `file-mcp`. It is the default starter set for file transfer behind Keystone; more services will join as they are published. MinIO may be started automatically when `file-mcp` is installed without external S3.
 
